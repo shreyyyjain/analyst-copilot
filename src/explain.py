@@ -63,7 +63,7 @@ def rewrite_with_gemini(question: str, answer: str, explanation: str, api_key: s
             f"Explanation: {explanation}"
         )
         response = client.models.generate_content(
-            model="gemini-3.1-flash-lite",
+            model="gemini-2.5-flash",
             contents=prompt,
         )
         text = (getattr(response, "text", "") or "").strip()
