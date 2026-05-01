@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 try:  # pragma: no cover - optional dependency
-    import google.generativeai as genai
+    from google import genai
 except Exception as exc:  # pragma: no cover - optional dependency
     genai = None
     _GENAI_IMPORT_ERROR = exc
@@ -54,8 +54,7 @@ def rewrite_with_gemini(question: str, answer: str, explanation: str, api_key: s
         return status
 
     try:
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel("gemini-2.5-flash")
+        client = genai.Client(api_key=api_key)
         prompt = (
             "Rewrite the following analytics result in one concise, business-friendly paragraph. "
             "Keep it under 70 words, avoid jargon, and do not add new facts.\n\n"
@@ -63,7 +62,10 @@ def rewrite_with_gemini(question: str, answer: str, explanation: str, api_key: s
             f"Answer: {answer}\n"
             f"Explanation: {explanation}"
         )
-        response = model.generate_content(prompt)
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+        )
         text = (getattr(response, "text", "") or "").strip()
         if not text:
             return GeminiStatus(
