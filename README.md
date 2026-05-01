@@ -1,6 +1,6 @@
 # Analyst Copilot
 
-Live app: Not deployed yet.
+Live app: [https://shreyyyjain-analyst-copilot-app-7v23cx.streamlit.app/](https://shreyyyjain-analyst-copilot-app-7v23cx.streamlit.app/)
 
 Analyst Copilot is a Streamlit app for fast, business-friendly analysis of any CSV. Upload a dataset, ask a natural-language question, and get an answer, chart, and concise explanation.
 
